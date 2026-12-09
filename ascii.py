@@ -20,3 +20,17 @@ gray = small.convert("L")
 
 print("New size:", gray.size)
 print("New mode:", gray.mode)
+
+# 3) Map pixel convert to character print in ASCII
+# Dark to Light
+# chars = "@%#*+=-:. "
+# Light to Dark
+chars = " .:-=+*#%@"
+for y in range(new_height):
+    line = ""
+    for x in range(new_width):
+        pixel = gray.getpixel((x, y))
+        assert isinstance(pixel, int)
+        index = int(pixel / 255 * (len(chars) - 1))
+        line += chars[index]
+    print(line)
